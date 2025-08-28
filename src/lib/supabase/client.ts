@@ -2,44 +2,30 @@
 
 import { createBrowserClient } from '@supabase/ssr'
 
-export function createClient() {
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-
-  if (!supabaseUrl || !supabaseAnonKey) {
-    const environment = process.env.NODE_ENV || 'unknown'
-    const isBuildTime = typeof window === 'undefined' && environment === 'production'
-    
-    console.warn('⚠️ Missing Supabase environment variables:', {
-      hasUrl: !!supabaseUrl,
-      hasKey: !!supabaseAnonKey,
-      environment,
-      isBuildTime
-    })
-    
-    // Only throw error at runtime in production, not during build time
-    if (environment === 'production' && !isBuildTime && typeof window !== 'undefined') {
-      throw new Error('Supabase configuration is required in production')
-    }
-    
-    console.warn('⚠️ Using placeholder Supabase client for build/development')
-    // Return a mock client when Supabase is not configured
-    return createBrowserClient(
-      'https://placeholder.supabase.co', 
-      'placeholder-anon-key',
-      {
-        auth: {
-          persistSession: false,
-          autoRefreshToken: false,
-          detectSessionInUrl: false
-        }
-      }
-    )
+// Environment variables for Cloudflare Workers
+function getEnvVar(key: string): string | undefined {
+  // Try process.env first (Node.js/dev mode)
+  if (typeof process !== 'undefined' && process.env?.[key]) {
+    return process.env[key]
   }
+  
+  // Fallback to hardcoded values for Cloudflare Workers
+  const envVars: Record<string, string> = {
+    'NEXT_PUBLIC_SUPABASE_URL': 'https://ncfrgsqfnccjfyezxjsj.supabase.co',
+    'NEXT_PUBLIC_SUPABASE_ANON_KEY': '***REMOVED***'
+  }
+  
+  return envVars[key]
+}
 
-  console.log('✅ Supabase client initialized:', {
+export function createClient() {
+  const supabaseUrl = getEnvVar('NEXT_PUBLIC_SUPABASE_URL')!
+  const supabaseAnonKey = getEnvVar('NEXT_PUBLIC_SUPABASE_ANON_KEY')!
+
+  console.log('✅ Supabase client initialized for Cloudflare Workers:', {
     url: supabaseUrl.substring(0, 30) + '...',
-    keyLength: supabaseAnonKey.length
+    keyLength: supabaseAnonKey.length,
+    runtime: typeof process !== 'undefined' ? 'Node.js' : 'Cloudflare Workers'
   })
 
   return createBrowserClient(supabaseUrl, supabaseAnonKey, {

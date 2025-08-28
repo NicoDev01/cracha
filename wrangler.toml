@@ -10,9 +10,33 @@ binding = "ASSETS"
 
 # Environment Variables
 [vars]
+# Application Config
 NEXT_PUBLIC_APP_ENV = "development"
-NEXT_PUBLIC_CRACHA_WORKER_URL = "https://cracha-worker-rag.aimpact-agency.workers.dev"
+NEXT_PUBLIC_USE_REAL_API = "true"
+NEXT_PUBLIC_APP_URL = "http://localhost:8787"
+
+# Supabase Authentication
 NEXT_PUBLIC_SUPABASE_URL = "https://ncfrgsqfnccjfyezxjsj.supabase.co"
 NEXT_PUBLIC_SUPABASE_ANON_KEY = "***REMOVED***"
-NEXT_PUBLIC_USE_REAL_API = "true"
+SUPABASE_SERVICE_ROLE_KEY = "***REMOVED***"
+
+# Worker URLs
+NEXT_PUBLIC_CRACHA_WORKER_URL = "https://cracha-worker-rag.aimpact-agency.workers.dev"
 NEXT_PUBLIC_ADMIN_WORKER_URL = "https://cracha-admin-worker.aimpact-agency.workers.dev"
+
+# AI Provider Keys
+OPENAI_API_KEY = "***REMOVED***"
+GEMINI_API_KEY = "***REMOVED***"
+VERTEX_KEY = "***REMOVED***"
+GOOGLE_API_KEY = "***REMOVED***"
+
+# Cloudflare Configuration
+CLOUDFLARE_API_TOKEN = "***REMOVED***"
+CLOUDFLARE_ACCOUNT_ID = "8c010bb7d3f4ebde9f695e61441511cb"
+VECTORIZE_API_TOKEN = "***REMOVED***"
+VECTORIZE_ACCOUNT_ID = "8c010bb7d3f4ebde9f695e61441511cb"
+
+# Development Environment
+ENVIRONMENT = "development"
+LOG_LEVEL = "debug"
+
