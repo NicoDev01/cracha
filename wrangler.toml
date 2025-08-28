@@ -12,7 +12,7 @@ binding = "ASSETS"
 [vars]
 NEXT_PUBLIC_APP_ENV = "development"
 NEXT_PUBLIC_CRACHA_WORKER_URL = "https://cracha-worker-rag.aimpact-agency.workers.dev"
-
-# Secrets (will be added later)
-# [secrets]
-# NEXT_PUBLIC_SUPABASE_ANON_KEY = "your_supabase_anon_key"
+NEXT_PUBLIC_SUPABASE_URL = "https://ncfrgsqfnccjfyezxjsj.supabase.co"
+NEXT_PUBLIC_SUPABASE_ANON_KEY = "***REMOVED***"
+NEXT_PUBLIC_USE_REAL_API = "true"
+NEXT_PUBLIC_ADMIN_WORKER_URL = "https://cracha-admin-worker.aimpact-agency.workers.dev"
