@@ -3,12 +3,12 @@
 
 Write-Host "Setting Cloudflare Workers Secrets..." -ForegroundColor Green
 
-# Global API Key (funktioniert nachweislich lokal)
-wrangler secret put CLOUDFLARE_API_KEY
+# Global API Key (der funktioniert nachweislich lokal)
+wrangler secret put GLOBAL_API_KEY  
 # Wert: ***REMOVED***
 
-# Optional: Falls die Route nach GLOBAL_API_KEY sucht
-wrangler secret put GLOBAL_API_KEY  
+# Auch als CLOUDFLARE_API_KEY setzen für Kompatibilität
+wrangler secret put CLOUDFLARE_API_KEY
 # Wert: ***REMOVED***
 
 # Email für Global API Key
