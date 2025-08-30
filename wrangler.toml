@@ -30,7 +30,7 @@ GEMINI_API_KEY = "***REMOVED***"
 VERTEX_KEY = "***REMOVED***"
 GOOGLE_API_KEY = "***REMOVED***"
 
-# Cloudflare Configuration
+# Cloudflare Configuration (UPDATED TOKENS)
 CLOUDFLARE_API_TOKEN = "***REMOVED***"
 CLOUDFLARE_API_KEY = "***REMOVED***"
 CLOUDFLARE_EMAIL = "Aimpact.agency@gmail.com"
@@ -39,6 +39,7 @@ CLOUDFLARE_KV_NAMESPACE_ID = "417ae907fb8547758b969c5eeaa635dd"
 DATABASE_REGISTRY_KV_ID = "417ae907fb8547758b969c5eeaa635dd"
 VECTORIZE_API_TOKEN = "***REMOVED***"
 VECTORIZE_ACCOUNT_ID = "8c010bb7d3f4ebde9f695e61441511cb"
+GLOBAL_API_KEY = "***REMOVED***"
 
 # Development Environment
 ENVIRONMENT = "development"
