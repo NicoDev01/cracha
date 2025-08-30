@@ -67,10 +67,10 @@ NEXT_PUBLIC_USE_REAL_API = "true"
 NEXT_PUBLIC_APP_URL = "https://cracha.aimpact-agency.workers.dev"
 
 # Supabase Authentication - MUST be set in Cloudflare Dashboard
-# These are commented here but MUST be manually added to Cloudflare Dashboard:
-# NEXT_PUBLIC_SUPABASE_URL = "https://ncfrgsqfnccjfyezxjsj.supabase.co"
-# NEXT_PUBLIC_SUPABASE_ANON_KEY = "..."
-# SUPABASE_SERVICE_ROLE_KEY = "..."
+# Supabase Authentication - Production URLs
+NEXT_PUBLIC_SUPABASE_URL = "https://ncfrgsqfnccjfyezxjsj.supabase.co"
+NEXT_PUBLIC_SUPABASE_ANON_KEY = "***REMOVED***"
+SUPABASE_SERVICE_ROLE_KEY = "***REMOVED***"
 
 # Worker URLs
 NEXT_PUBLIC_CRACHA_WORKER_URL = "https://cracha-worker-rag.aimpact-agency.workers.dev"

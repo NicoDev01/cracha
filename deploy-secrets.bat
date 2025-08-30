@@ -1,26 +1,26 @@
 @echo off
-REM Cloudflare Workers Secrets Deployment Script for Windows
+REM Cloudflare Workers Authentication & Deployment Script for Windows
 
-echo 🚀 Deploying secrets to Cloudflare Workers...
+echo 🚀 Setting up Cloudflare Workers deployment...
 
-REM Set all secrets at once
-echo 8c010bb7d3f4ebde9f695e61441511cb | wrangler secret put CLOUDFLARE_ACCOUNT_ID --env production
-echo ***REMOVED*** | wrangler secret put CLOUDFLARE_API_KEY --env production
-echo ***REMOVED*** | wrangler secret put CLOUDFLARE_API_TOKEN --env production
-echo Aimpact.agency@gmail.com | wrangler secret put CLOUDFLARE_EMAIL --env production
-echo 417ae907fb8547758b969c5eeaa635dd | wrangler secret put CLOUDFLARE_KV_NAMESPACE_ID --env production
-echo 417ae907fb8547758b969c5eeaa635dd | wrangler secret put DATABASE_REGISTRY_KV_ID --env production
-echo ***REMOVED*** | wrangler secret put GEMINI_API_KEY --env production
-echo ***REMOVED*** | wrangler secret put GLOBAL_API_KEY --env production
-echo ***REMOVED*** | wrangler secret put OPENAI_API_KEY --env production
-echo 8c010bb7d3f4ebde9f695e61441511cb | wrangler secret put VECTORIZE_ACCOUNT_ID --env production
-echo ***REMOVED*** | wrangler secret put VECTORIZE_API_TOKEN --env production
-echo ***REMOVED*** | wrangler secret put VERTEX_KEY --env production
+REM Check if wrangler is authenticated
+echo 🔐 Checking Wrangler authentication...
+wrangler whoami
+if %ERRORLEVEL% neq 0 (
+    echo ❌ Wrangler not authenticated. Please run:
+    echo    wrangler login
+    echo Then run this script again.
+    pause
+    exit /b 1
+)
 
-REM Supabase Authentication
-echo https://ncfrgsqfnccjfyezxjsj.supabase.co | wrangler secret put NEXT_PUBLIC_SUPABASE_URL --env production
-echo ***REMOVED*** | wrangler secret put NEXT_PUBLIC_SUPABASE_ANON_KEY --env production
-echo ***REMOVED*** | wrangler secret put SUPABASE_SERVICE_ROLE_KEY --env production
-
-echo ✅ All secrets deployed successfully!
+echo ✅ Wrangler is authenticated!
+echo 📦 All environment variables are configured in wrangler.toml
 echo 🚀 Ready to deploy: npm run deploy
+
+echo.
+echo 💡 Next steps:
+echo    1. npm run build:cf
+echo    2. npm run deploy
+echo.
+pause
