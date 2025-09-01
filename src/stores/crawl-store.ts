@@ -3,6 +3,43 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
+interface CrawlApiResponse {
+  success: boolean
+  job_id?: string
+  error?: string
+  message?: string
+}
+
+interface JobStatusData {
+  status: string
+  config?: {
+    tenant_id?: string
+    url?: string
+  }
+  result?: {
+    chunks?: number
+    duration?: string
+  }
+  error?: string
+  progress?: number
+  total_chunks?: number
+  processed_chunks?: number
+}
+
+interface CrawlStatusResponse {
+  success: boolean
+  job?: JobStatusData
+  error?: string
+}
+
+// Helper function to safely convert status string to valid CrawlJob status
+function normalizeStatus(status: string): CrawlJob['status'] {
+  const validStatuses: CrawlJob['status'][] = ['pending', 'queued', 'running', 'processing', 'completed', 'failed']
+  return validStatuses.includes(status as CrawlJob['status'])
+    ? (status as CrawlJob['status'])
+    : 'pending'
+}
+
 export interface CrawlJob {
   id: string
   tenant_id: string
@@ -128,24 +165,13 @@ export const useCrawlStore = create<CrawlState>()(
             throw new Error(`Crawl API error: ${response.status}`)
           }
 
-          const result = await response.json()
+          const result = await response.json() as CrawlApiResponse
 
-          // Type guard for API response
-          if (typeof result === 'object' && result !== null && 'success' in result) {
-            const apiResult = result as { success: boolean; job_id?: string; error?: string }
-            
-            if (apiResult.success) {
-              // Start polling for job status
-              if (apiResult.job_id) {
-                get().pollJobStatus(jobId, apiResult.job_id)
-              } else {
-                throw new Error('No job_id returned from API')
-              }
-            } else {
-              throw new Error(apiResult.error || 'Crawl failed')
-            }
+          if (result.success) {
+            // Start polling for job status
+            get().pollJobStatus(jobId, result.job_id || jobId)
           } else {
-            throw new Error('Invalid API response')
+            throw new Error(result.error || 'Crawl failed')
           }
 
         } catch (error) {
@@ -178,43 +204,19 @@ export const useCrawlStore = create<CrawlState>()(
       // Poll job status (internal method) - add to interface
       pollJobStatus: async (localJobId: string, remoteJobId: string) => {
         let pollCount = 0
-        const maxPolls = 60 // 2 minutes max (60 * 2 seconds) - reduced for Modal jobs
-        let consecutiveErrors = 0
-        const maxConsecutiveErrors = 5
+        const maxPolls = 900 // 30 minutes max (900 * 2 seconds)
 
         const pollInterval = setInterval(async () => {
           pollCount++
 
-          // Timeout after max polls - Modal jobs are usually quick
+          // Timeout after max polls
           if (pollCount > maxPolls) {
             clearInterval(pollInterval)
-            set({ isRunning: false, progress: 100 })
-            get().addLog('✅ Crawl completed (polling timeout - check Modal logs for details)')
-            
-            // Mark job as completed
-            const completedJob = {
-              ...get().currentJob!,
-              status: 'completed' as const,
-              completed_at: new Date().toISOString(),
-              progress: {
-                pages_crawled: 1,
-                chunks_created: 0,
-                estimated_cost: 0
-              }
-            }
-            
-            set({ currentJob: completedJob })
-            set(state => ({
-              jobs: state.jobs.map(job =>
-                job.id === localJobId ? completedJob : job
-              )
-            }))
+            set({ isRunning: false, progress: 0 })
+            get().addLog('⏰ Crawl timeout after 30 minutes')
             return
           }
           try {
-            // Reset consecutive errors on successful request
-            consecutiveErrors = 0
-            
             // Use the queue status endpoint
             const statusEndpoint = `/api/admin/crawl-queue/status/${remoteJobId}`
 
@@ -224,34 +226,16 @@ export const useCrawlStore = create<CrawlState>()(
               throw new Error(`Status API error: ${response.status}`)
             }
 
-            const statusData = await response.json()
-            
-            // Type guard for status data
-            if (typeof statusData !== 'object' || statusData === null) {
-              throw new Error('Invalid status response')
-            }
-            
-            const statusObj = statusData as { job?: Record<string, unknown>; [key: string]: unknown }
-            const rawJobStatus = statusObj.job || statusObj // Handle both formats
-            
-            // Type the job status with proper interface
-            const jobStatus = rawJobStatus as {
-              status?: string
-              config?: { tenant_id?: string; url?: string }
-              result?: { chunks?: number; duration?: string }
-              error?: string
-              progress?: number
-              total_chunks?: number
-              processed_chunks?: number
-              completed_at?: string
-              note?: string
-            }
+            const statusData = await response.json() as CrawlStatusResponse
+
+            // Handle both response formats: { job: {...} } or direct job data
+            const jobStatus: JobStatusData = statusData.job || (statusData as unknown as JobStatusData)
 
             // Update current job
             const updatedJob: CrawlJob = {
               id: localJobId,
               tenant_id: jobStatus.config?.tenant_id || get().currentJob?.tenant_id || '',
-              status: (jobStatus.status as CrawlJob['status']) || 'pending',
+              status: normalizeStatus(jobStatus.status),
               url: jobStatus.config?.url || get().currentJob?.url || '',
               type: get().currentJob?.type || 'single',
               created_at: get().currentJob?.created_at || new Date().toISOString(),
@@ -263,19 +247,15 @@ export const useCrawlStore = create<CrawlState>()(
             }
 
             if (jobStatus.status === 'completed') {
-              updatedJob.completed_at = jobStatus.completed_at || new Date().toISOString()
+              updatedJob.completed_at = new Date().toISOString()
               clearInterval(pollInterval)
               set({ isRunning: false, progress: 100 })
               get().addLog('✅ Crawl completed successfully!')
 
               // Show result details if available
               if (jobStatus.result?.chunks) {
-                get().addLog(`📊 Created ${jobStatus.result.chunks} chunks in ${jobStatus.result.duration}`)
-              }
-              
-              // Show note if available (from Modal service)
-              if (jobStatus.note) {
-                get().addLog(`ℹ️ ${jobStatus.note}`)
+                const duration = jobStatus.result.duration || 'unknown time'
+                get().addLog(`📊 Created ${jobStatus.result.chunks} chunks in ${duration}`)
               }
 
               return // Stop polling
@@ -289,7 +269,7 @@ export const useCrawlStore = create<CrawlState>()(
               return // Stop polling
             } else if (jobStatus.status === 'running') {
               // Update progress based on job progress
-              const progress = jobStatus.progress || Math.min(pollCount * 5, 90) // Simulate progress
+              const progress = jobStatus.progress || 0
               set({ progress })
               get().addLog(`🔄 Processing... ${progress}%`)
             } else if (jobStatus.status === 'queued') {
@@ -297,14 +277,11 @@ export const useCrawlStore = create<CrawlState>()(
             } else if (jobStatus.status === 'processing') {
               const totalChunks = jobStatus.total_chunks || 0
               const processedChunks = jobStatus.processed_chunks || 0
-              const progress = totalChunks > 0 ? (processedChunks / totalChunks) * 100 : Math.min(pollCount * 3, 80)
+              const progress = totalChunks > 0
+                ? (processedChunks / totalChunks) * 100
+                : 0
               set({ progress })
               get().addLog(`📊 Processing: ${processedChunks}/${totalChunks} chunks`)
-            } else {
-              // Unknown status - assume still processing for Modal jobs
-              const progress = Math.min(pollCount * 2, 70)
-              set({ progress })
-              get().addLog(`🔄 Job in progress... ${progress}%`)
             }
 
             set({ currentJob: updatedJob })
@@ -317,36 +294,8 @@ export const useCrawlStore = create<CrawlState>()(
             }))
 
           } catch (error) {
-            consecutiveErrors++
             console.error('Status polling error:', error)
-            
-            // If too many consecutive errors, assume job completed
-            if (consecutiveErrors >= maxConsecutiveErrors) {
-              clearInterval(pollInterval)
-              set({ isRunning: false, progress: 100 })
-              get().addLog('✅ Crawl likely completed (status polling failed - check Modal logs)')
-              
-              const completedJob = {
-                ...get().currentJob!,
-                status: 'completed' as const,
-                completed_at: new Date().toISOString(),
-                progress: {
-                  pages_crawled: 1,
-                  chunks_created: 0,
-                  estimated_cost: 0
-                }
-              }
-              
-              set({ currentJob: completedJob })
-              set(state => ({
-                jobs: state.jobs.map(job =>
-                  job.id === localJobId ? completedJob : job
-                )
-              }))
-              return
-            }
-            
-            get().addLog(`⚠️ Status update failed (${consecutiveErrors}/${maxConsecutiveErrors}): ${error}`)
+            get().addLog(`⚠️ Status update failed: ${error}`)
           }
         }, 2000) // Poll every 2 seconds
 
