@@ -41,7 +41,7 @@ export function SectionWrapper({ children, className }: SectionWrapperProps) {
     <div
       ref={ref}
       className={cn(
-        "transition-all duration-2000 ease-in-out",
+        "transition-all duration-2000 ease-in-out overflow-x-hidden",
         inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-16",
         className
       )}

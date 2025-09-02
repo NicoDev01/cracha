@@ -36,13 +36,32 @@ import { Icons } from "@/components/shared/icons";
 
 export default function CanvasSection() {
   return (
-    <div id="canvas-section" className="hidden md:block pb-16 pt-37 sm:pb-24 overflow-hidden">
-      <MaxWidthWrapper>
-        <div className="relative h-[42vh] w-full overflow-hidden">
-          <ImaginationCanvas />
-        </div>
-        <div className="flex flex-col items-center gap-7 text-center">
-          <h2 className="font-heading text-3xl leading-tight text-foreground md:text-5xl">
+    <>
+      {/* Desktop Version mit Canvas */}
+      <div id="canvas-section" className="hidden md:block pb-16 pt-37 sm:pb-24 overflow-hidden">
+        <MaxWidthWrapper>
+          <div className="relative h-[42vh] w-full overflow-hidden">
+            <ImaginationCanvas />
+          </div>
+          <div className="flex flex-col items-center gap-7 text-center">
+            <h2 className="font-heading text-3xl leading-tight text-foreground md:text-5xl">
+              Verwandle das Internet in <br /> deinen{" "}
+              <span className="text-gradient_indigo-purple">persönlichen Chatbot</span>
+            </h2>
+            <Link href="/login" prefetch={true}>
+              <RainbowButton className="gap-2">
+                <span>Jetzt loslegen</span>
+                <Icons.arrowRight className="size-4" />
+              </RainbowButton>
+            </Link>
+          </div>
+        </MaxWidthWrapper>
+      </div>
+
+      {/* Mobile Version nur mit Text und Button */}
+      <div className="block md:hidden pb-16 pt-8 px-4">
+        <div className="flex flex-col items-center gap-6 text-center max-w-sm mx-auto">
+          <h2 className="font-heading text-2xl leading-tight text-foreground">
             Verwandle das Internet in <br /> deinen{" "}
             <span className="text-gradient_indigo-purple">persönlichen Chatbot</span>
           </h2>
@@ -53,7 +72,7 @@ export default function CanvasSection() {
             </RainbowButton>
           </Link>
         </div>
-      </MaxWidthWrapper>
-    </div>
+      </div>
+    </>
   );
 }

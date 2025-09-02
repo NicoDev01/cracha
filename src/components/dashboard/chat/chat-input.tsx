@@ -79,7 +79,7 @@ export function ChatInput() {
               onKeyDown={handleKeyDown}
               placeholder={
                 selectedDatabase 
-                  ? "Stelle eine Frage zu deinen Dokumenten..." 
+                  ? "Stelle eine Frage zu den Dokumenten..." 
                   : "Starte eine Unterhaltung eine Datenbank aus..."
               }
               disabled={!selectedDatabase || isLoading}

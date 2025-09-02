@@ -24,11 +24,14 @@ export function NavBar({ scroll = false }: NavBarProps) {
 
   React.useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      const isScrolled = window.scrollY > 20;
+      setScrolled(isScrolled);
     };
 
     if (scroll) {
-      window.addEventListener("scroll", handleScroll);
+      // Initial check
+      handleScroll();
+      window.addEventListener("scroll", handleScroll, { passive: true });
       return () => window.removeEventListener("scroll", handleScroll);
     }
   }, [scroll]);
@@ -72,9 +75,10 @@ export function NavBar({ scroll = false }: NavBarProps) {
       </svg>
 
       <header
-        className={`sticky top-0 z-50 w-full hidden md:flex justify-center backdrop-blur-xl transition-all ${
-          scrolled ? "bg-background/60" : "bg-transparent"
-        }`}
+        className={cn(
+          "sticky top-0 z-50 w-full hidden md:flex justify-center backdrop-blur-xl transition-all duration-300",
+          scrolled ? "bg-background/80 border-b border-border/40" : "bg-transparent"
+        )}
       >
         <MaxWidthWrapper className="flex h-12 md:h-14 items-center justify-between py-0">
           <div className="flex gap-6 md:gap-10">

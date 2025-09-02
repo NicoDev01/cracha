@@ -16,18 +16,18 @@ const [isLoaded, setIsLoaded] = useState<boolean>(false);
   }, []);
 
   return (
-    <section className="space-y-6 py-12 sm:py-20 lg:py-16">
+    <section className="space-y-8 py-12 sm:py-20 lg:py-16">
       <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-5 px-4 text-center sm:px-6 lg:px-8">
         <h1
           className={cn(
-            "text-balance font-urban text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl lg:text-[66px] transition-all duration-1500 ease-out",
+            "text-balance font-urban text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl lg:text-[66px] transition-all duration-1500 ease-out leading-tight",
             isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
           )}
         >
-          Vom Website-Dschungel zum{" "}
-          <span className="text-gradient_indigo-purple font-extrabold">
-            smarten Chatbot
-          </span>
+          <div className="mb-1">Die Abkürzung durch</div>
+          <div className="text-gradient_indigo-purple font-extrabold">
+            hunderte Websites
+          </div>
         </h1>
 
         <p
@@ -36,7 +36,7 @@ const [isLoaded, setIsLoaded] = useState<boolean>(false);
             isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
           )}
         >
-          CraCha scannt selbst die tiefsten und unübersichtlichsten Websites mit nur einem Klick – und erschafft daraus einen intelligenten Chatbot, der ausschließlich mit Ihren Daten antwortet. Präzise Antworten statt endloser Klicks.
+          <strong>Ein Klick</strong> verwandelt komplette Websites in Ihren individuellen Experten. Während andere Tools nur einzelne Seiten sehen, erfassen wir den <strong>gesamten Kontext</strong> für präzise, quellenbasierte Antworten aus hunderten von Unterseiten.
         </p>
 
         <div className="flex justify-center">

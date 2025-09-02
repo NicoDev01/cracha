@@ -5,37 +5,37 @@ import { GridItem } from "@/components/landing/ui/grid-item";
 
 export const features: FeatureLdg[] = [
     {
-        title: "Intelligente Inhalts-Extraktion",
+        title: "Antworten ohne den Lärm",
         description:
-            "CraCha crawlt nicht nur, er versteht. Unser Crawler dringt tief in Websites ein und extrahiert nur den reinen Text-Inhalt, befreit von unnötigem HTML-Ballast.",
+            "Unsere intelligente Extraktion filtert automatisch störende Menüs, Werbung und unwichtigen Code heraus. Sie erhalten nur den reinen, relevanten Inhalt als Antwortgrundlage.",
         link: "/dashboard",
         icon: "nextjs",
     },
     {
-        title: "Universeller Daten-Konnektor",
+        title: "Lückenlose Wissensbasis",
         description:
-            "Egal ob Webseiten, PDFs, Word- oder Markdown-Dokumente – verbinden Sie jede Quelle und verwandeln Sie verstreute Informationen in eine zentrale Wissensdatenbank.",
+            "Verpassen Sie nie wieder versteckte Details. CraCha folgt Links tief in die Website-Struktur, um eine lückenlose Wissensbasis zu garantieren – nicht nur von einer Seite, sondern von der gesamten Domain.",
         link: "/dashboard",
         icon: "google",
     },
     {
-        title: "Lückenlose Wissensbasis",
+        title: "Ihre KI, nach Ihren Regeln",
         description:
-            "Vergessen Sie oberflächliche Suchen. CraCha erfasst jede einzelne Unterseite und sorgt so für ein vollständiges, tiefes Verständnis Ihrer gesamten Datenlandschaft.",
+            "Formen Sie eine Wissensbasis, die exakt Ihren Bedürfnissen entspricht. Mit anpassbaren Crawling-Regeln legen Sie genau fest, was Ihre KI wissen soll – und was nicht.",
         link: "/dashboard",
         icon: "search",
     },
     {
-        title: "Dynamische KI-Steuerung",
+        title: "100 % transparente Antworten",
         description:
-            "Sie sind der Architekt Ihrer KI. Legen Sie Crawling-Tiefe, -Grenzen und Filter fest, um die Wissensbasis präzise nach Ihren Anforderungen zu formen.",
+            "Keine \"Halluzinationen\", keine Unsicherheiten. Jede Antwort wird mit einem direkten Zitat und einem Link zur Originalquelle belegt. So wissen Sie immer, woher die Information stammt.",
         link: "/dashboard",
         icon: "laptop",
     },
     {
-        title: "Verifizierte Antworten",
+        title: "Blitzschnelle Verarbeitung",
         description:
-            "Kein Raten, keine Halluzinationen. CraCha liefert faktenbasierte Antworten und belegt jede Aussage mit einem direkten Zitat und Link zur Originalquelle.",
+            "Von der URL zur fertigen Wissensbasis in Minuten, nicht Stunden. Unsere optimierte Pipeline verarbeitet selbst komplexe Websites mit hunderten von Seiten in Rekordzeit.",
         link: "/dashboard",
         icon: "user",
     },

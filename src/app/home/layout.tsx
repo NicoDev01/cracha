@@ -44,17 +44,17 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
       <ThemeProvider>
         <AuthProvider>
           {/* Dark-mode landing background with top glow */}
-          <div className="min-h-screen w-full relative bg-white dark:bg-black">
+          <div className="min-h-screen w-full bg-white dark:bg-black">
             {/* Radial glow overlay only in dark mode */}
             <div
-              className="hidden dark:block absolute inset-0 z-0"
+              className="hidden dark:block fixed inset-0 z-0 pointer-events-none"
               style={{
                 background:
                   "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(120, 180, 255, 0.25), transparent 70%), #000000",
               }}
             />
             {/* Content on top of background */}
-            <div className="relative z-10">
+            <div className="relative">
               <ConditionalLayout>{children}</ConditionalLayout>
               <Toaster position="top-right" richColors />
             </div>
