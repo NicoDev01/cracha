@@ -39,7 +39,7 @@ export async function GET(
     try {
       const context = getRequestContext()
       env = (context.env as Record<string, unknown>) || {}
-    } catch (error) {
+    } catch {
       console.log('🖥️ Running in local development mode')
     }
 
@@ -121,7 +121,7 @@ export async function DELETE(
     try {
       const context = getRequestContext()
       env = (context.env as Record<string, unknown>) || {}
-    } catch (error) {
+    } catch {
       console.log('🖥️ Running in local development mode')
     }
 

@@ -4,6 +4,7 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { createClient } from '@/lib/supabase/client'
 import type { Session } from '@supabase/supabase-js'
+import { clearAuthCookies } from '@/lib/auth/clear-auth-cookies'
 
 export interface AuthUser {
   id: string
@@ -231,19 +232,23 @@ export const useAuthStore = create<AuthState>()(
       
       loginWithGoogle: async () => {
         set({ isLoading: true, error: null })
-        
+
         try {
           const { error } = await supabase.auth.signInWithOAuth({
             provider: 'google',
             options: {
-              redirectTo: `${window.location.origin}/auth/callback`
+              redirectTo: `${window.location.origin}/auth/callback?next=/dashboard`,
+              queryParams: {
+                access_type: 'offline',
+                prompt: 'consent'
+              }
             }
           })
-          
+
           if (error) {
             throw error
           }
-          
+
           // OAuth redirect will handle the rest
           
         } catch (error) {
@@ -257,21 +262,26 @@ export const useAuthStore = create<AuthState>()(
       
       logout: async () => {
         set({ isLoading: true })
-        
+
         try {
+          // Clear cookies first to prevent refresh token errors
+          clearAuthCookies()
+
           const { error } = await supabase.auth.signOut()
-          
+
           if (error) {
-            throw error
+            console.warn('Logout error (continuing anyway):', error)
           }
-          
+
           // User state will be updated by onAuthStateChange
           set({ isLoading: false })
-          
+
         } catch (error) {
-          set({ 
+          // Even if logout fails, clear local state
+          clearAuthCookies()
+          set({
             error: error instanceof Error ? error.message : 'Logout failed',
-            isLoading: false 
+            isLoading: false
           })
         }
       },
