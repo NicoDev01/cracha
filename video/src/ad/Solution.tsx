@@ -154,10 +154,10 @@ const camZoom = (t: number) => {
 const FLOW = NODES.map((n, i) => ({ start: C.stack + (0.15 + 0.55 * (n.ring / 3) + rnd(i, 9) * 0.25) * 0.8, dur: 0.42 }));
 const FLOW_END = Math.max(...FLOW.map((f) => f.start + f.dur));
 /** The knowledge base, in screen space. */
-const DB = { cx: CX, top: CY - 250, w: 300, disk: 64, layer: 92 };
+export const DB = { cx: CX, top: CY - 250, w: 300, disk: 64, layer: 92 };
 
 /** A database drawn as three stacked disks; `fill` (0..1) lights them from the bottom up. */
-const Database: React.FC<{ fill: number; bump: number }> = ({ fill, bump }) => {
+export const Database: React.FC<{ fill: number; bump: number }> = ({ fill, bump }) => {
   const { w, disk, layer } = DB;
   const h = disk + layer * 3;
   return (
