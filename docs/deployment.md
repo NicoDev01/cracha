@@ -61,17 +61,19 @@ Das Skript verifiziert:
 5. Speichere die Konfiguration.
 6. **Manueller Nachweis:** Führe einen Test-Registrierungsversuch mit einer Wegwerf-Domain (z. B. `test@10minutemail.com`) durch. Der Registrierungsversuch muss mit Status 400 und Meldung „Bitte verwende eine dauerhafte E-Mail-Adresse.“ abgewiesen werden.
 
-## 4. Secret-Rotation und Betriebsnachweise
+## 4. Wo welche Secrets liegen
 
-Alle im Audit genannten Schlüssel wurden dokumentiert. Da diese Arbeit in einer isolierten Entwicklungsumgebung stattfand, ist der Status produktiver Secrets transparent auszuweisen:
+Kein Secret steht im Repository. Der Deploy-Workflow schreibt die Werte aus GitHub Actions in die Worker; was nur von Hand gesetzt wird, lässt er stehen.
 
-| Anbieter / Dienst | Zweck / Schlüssel | Status in Produktion | Erforderliche Maßnahme vor Livegang |
-|---|---|---|---|
-| **Stripe** | `STRIPE_API_KEY`, `STRIPE_WEBHOOK_SECRET` | Unbekannt / Nicht verifiziert | Im Stripe Dashboard neue Keys erzeugen, Webhook-Endpoint prüfen, alte Keys widerrufen. |
-| **Supabase** | `SUPABASE_SERVICE_ROLE_KEY`, `JWT_SECRET` | Unbekannt / Nicht verifiziert | In Supabase Settings -> API rotieren, falls Altschlüssel je exponiert waren. |
-| **Cloudflare** | `CLOUDFLARE_API_TOKEN`, `INGEST_SECRET`, `QUERY_SECRET` | Unbekannt / Nicht verifiziert | Cloudflare Dashboard: Tokens prüfen und erneuern; Secrets via `wrangler secret put` setzen. |
-| **Modal** | `MODAL_TOKEN_ID`, `MODAL_TOKEN_SECRET`, `CRAWLER_API_SECRET` | Unbekannt / Nicht verifiziert | Im Modal-Dashboard Secret `cracha-crawler-secrets-v2` prüfen und deployen. |
-| **KI-Anbieter** | Gemini / Groq / OpenAI (Betreiber-Keys) | Unbekannt / Nicht verifiziert | Betreiber-Schlüssel prüfen; BYOK-Schlüssel der Nutzer verbleiben clientseitig. |
+| Dienst | Secrets | Gesetzt über |
+|---|---|---|
+| **Frontend-Worker** `cracha` | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `STRIPE_API_KEY`, `STRIPE_WEBHOOK_SECRET`, `MODAL_CRAWLER_URL`, `CRAWLER_API_SECRET`, `RAG_QUERY_SECRET` | GitHub Actions → Deploy |
+| **Frontend-Worker** `cracha` | `OPENROUTER_API_KEY`, `RESEND_API_KEY` (optional) | von Hand im Cloudflare-Dashboard bzw. `wrangler secret put` |
+| **RAG-Worker** `cracha-worker-rag` | `INGEST_SECRET`, `QUERY_SECRET` | GitHub Actions → Deploy |
+| **Modal-Crawler** | `RAG_API_URL`, `RAG_INGEST_SECRET`, `CRAWLER_API_SECRET`, `CRAWLER_SETTLEMENT_URL` im Modal-Secret `cracha-crawler-secrets-v2` | `modal secret create` (Schritt 2 unten) |
+| **Deploy selbst** | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `MODAL_TOKEN_ID`, `MODAL_TOKEN_SECRET` | GitHub Actions |
+
+BYOK-Schlüssel der Nutzer verlassen den Browser nur mit der jeweiligen Chat-Anfrage und werden nirgends gespeichert.
 
 ## 5. Deployment-Reihenfolge der Dienste
 

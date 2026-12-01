@@ -137,3 +137,15 @@ workers/rag-api/wrangler.dev.jsonc
 # Supabase CLI local state
 supabase/.temp/
 .claude/worktrees/
+
+# Private working notes: audits, plans, marketing drafts, release gates. They
+# stay on disk; only the documentation linked from the README is published.
+/docs/*
+!/docs/architecture.md
+!/docs/deployment.md
+!/docs/email-templates/
+/GATES.md
+/GOOGLE_AUTH_SETUP.md
+
+# Local code-index cache of a coding tool
+/.codebase-memory/

@@ -9,7 +9,8 @@ flowchart LR
     M --> R["CraCha RAG Worker"]
     R --> A["Cloudflare AI Search · eine Instanz je Wissensbasis"]
     R --> K["Cloudflare KV · Registry und Besitz"]
-    F --> G["Cloudflare Workers AI · Standby-Modell"]
+    F --> O["OpenRouter · Antwortmodelle"]
+    F --> G["Cloudflare Workers AI · Ersatzmodell"]
     F --> R
 ```
 
@@ -21,7 +22,7 @@ flowchart LR
 4. Alle HTTP-Verbindungen des Crawlers werden über `SSRFSafeNetworkBackend` abgewickelt (IP-Pinning auf Socket-Ebene, Ausschluss privater/Loopback-IPs, Verhinderung von DNS-Rebinding). Chromium-Browser-Crawls laufen über den lokalen `SafeEgressProxy`.
 5. Modal synchronisiert Seiten in Batches mit der RAG-API. URLs werden zu stabilen Item-Keys; entfernte Seiten werden beim Abschluss gelöscht.
 6. AI Search erzeugt überlappende Chunks und indiziert sie als Vektoren und Keywords.
-7. Eine Chatfrage wird vor Retrieval und Abrechnung auf maximal 4.000 Zeichen validiert. Bei BYOK-Schlüsseln wird der Key clientseitig im Session-Storage gehalten und bei Logout/Kontowechsel gelöscht.
+7. Eine Chatfrage wird vor Retrieval und Abrechnung auf maximal 4.000 Zeichen validiert. Ein BYOK-Schlüssel bleibt clientseitig im Arbeitsspeicher und wird bei Logout/Kontowechsel gelöscht.
 8. Die Chatfrage wird hybrid gesucht, per Reranker sortiert und als begrenzter Kontext an Workers AI oder den konfigurierten BYOK-Provider gesendet.
 9. Die Antwort verwendet Quellenmarker `[n]`; das Frontend erhält zusätzlich Titel, URL, Snippet und Score.
 
@@ -37,7 +38,8 @@ flowchart LR
 | Reranking | `@cf/baai/bge-reranker-base` |
 | Retrieval-Kandidaten | 8–20, abhängig von `top_k` |
 | Generationskontext | höchstens `top_k` Chunks, maximal 2 je Quellseite |
-| Standard-Antwortmodell | `@cf/meta/llama-3.3-70b-instruct-fp8-fast` |
+| Standard-Antwortmodell | `deepseek/deepseek-v4.1-flash` über OpenRouter (`GENERATION_MODEL` in `wrangler.jsonc`) |
+| Ersatzmodelle | `openai/gpt-6-luna` über OpenRouter, danach `@cf/meta/llama-4-scout-17b-16e-instruct` auf Workers AI |
 
 Diese Werte sind Startwerte. Änderungen werden anhand eines projektspezifischen Eval-Sets vorgenommen, nicht allein nach subjektivem Eindruck.
 

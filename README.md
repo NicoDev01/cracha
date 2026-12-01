@@ -1,12 +1,12 @@
 <div align="center">
 
-<a href="https://cracha-app.com/en"><img src=".github/readme/banner.png" alt="CraCha – Don't ask the internet. Ask the website." width="100%"></a>
+<a href="https://cracha-app.com/"><img src=".github/readme/banner.png" alt="CraCha – Don't ask the internet. Ask the website." width="100%"></a>
 
 <br>
 
-<a href="https://cracha-app.com/en"><img src="https://img.shields.io/badge/Live-cracha--app.com-FF8904?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Live at cracha-app.com"></a>
+<a href="https://cracha-app.com/"><img src="https://img.shields.io/badge/Live-cracha--app.com-FF8904?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Live at cracha-app.com"></a>
 &nbsp;
-<a href="https://cracha-app.com/en/pricing"><img src="https://img.shields.io/badge/Try_it-100_free_credits-111111?style=for-the-badge" alt="100 free credits"></a>
+<a href="https://cracha-app.com/preise"><img src="https://img.shields.io/badge/Try_it-100_free_credits-111111?style=for-the-badge" alt="100 free credits"></a>
 
 <a href="https://github.com/NicoDev01/cracha/actions/workflows/ci.yml"><img src="https://github.com/NicoDev01/cracha/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <a href="https://github.com/NicoDev01/cracha/actions/workflows/deploy.yml"><img src="https://github.com/NicoDev01/cracha/actions/workflows/deploy.yml/badge.svg" alt="Deploy"></a>
@@ -40,13 +40,13 @@ CraCha takes the opposite route: **you give it one website, it reads all of it, 
 
 Typical uses: getting up to speed on a client's or employer's website, asking hundreds of pages of product documentation a precise question, or checking your own draft, offer or price list against what the website actually says.
 
-CraCha is an independent project, designed, built and run end to end by one developer: product, UI, crawler, retrieval, billing, infrastructure, CI/CD, marketing site and even the promo videos (rendered from code with Remotion). It is **live at [cracha-app.com](https://cracha-app.com/en)** in German and English.
+CraCha is an independent project, designed, built and run end to end by one developer: product, UI, crawler, retrieval, billing, infrastructure, CI/CD, marketing site and even the promo videos (rendered from code with Remotion). It is **live at [cracha-app.com](https://cracha-app.com/)** in German and English.
 
 ## 🎬 See it in action
 
 <div align="center">
 
-<a href="https://cracha-app.com/en"><img src=".github/readme/demo.webp" alt="CraCha in 20 seconds: paste a link, CraCha reads 180 subpages, a question gets an answer with a link to the source page" width="88%"></a>
+<a href="https://cracha-app.com/"><img src=".github/readme/demo.webp" alt="CraCha in 20 seconds: paste a link, CraCha reads 180 subpages, a question gets an answer with a link to the source page" width="88%"></a>
 
 <sub>The 20-second spot from the landing page, rendered with <a href="video/">Remotion</a>. The app UI is in German and English.</sub>
 
@@ -285,7 +285,7 @@ cracha/
 ├── video/               # Remotion promo and explainer videos
 ├── scripts/             # Release preflight, smoke test, OG images, billing test runner
 ├── custom-worker.ts     # OpenNext worker + hourly cron handler
-└── docs/                # Architecture, deployment, audits (German)
+└── docs/                # Architecture and deployment (German)
 ```
 
 ## 🚀 Run it locally
@@ -336,7 +336,7 @@ Secrets live in Cloudflare, Modal and GitHub Actions, never in the repository. N
 
 ## 👋 About
 
-CraCha is built and maintained by **[Nico](https://github.com/NicoDev01)** as an independent project. Try it at **[cracha-app.com](https://cracha-app.com/en)**.
+CraCha is built and maintained by **[Nico](https://github.com/NicoDev01)** as an independent project. Try it at **[cracha-app.com](https://cracha-app.com/)**.
 
 Questions or feedback? [Open an issue](https://github.com/NicoDev01/cracha/issues).
 

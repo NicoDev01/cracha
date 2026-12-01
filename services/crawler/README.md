@@ -12,7 +12,7 @@ pytest
 
 ## Modal
 
-1. Secret `cracha-crawler-secrets` mit `RAG_API_URL`, `RAG_INGEST_SECRET` und `CRAWLER_API_SECRET` anlegen.
+1. Secret `cracha-crawler-secrets-v2` mit `RAG_API_URL`, `RAG_INGEST_SECRET`, `CRAWLER_API_SECRET` und `CRAWLER_SETTLEMENT_URL` anlegen.
 2. `modal serve modal_app.py` für Entwicklung.
 3. `modal deploy modal_app.py` für Produktion.
 

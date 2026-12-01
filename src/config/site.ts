@@ -44,9 +44,5 @@ export const siteConfig: SiteConfig = {
   name: "CraCha",
   description: siteDescription.de,
   url: site_url,
-  links: {
-    twitter: "https://twitter.com/cracha_ai",
-    github: "https://github.com/cracha/cracha-rag-agent",
-  },
   mailSupport: "hallo@cracha-app.com",
 };
