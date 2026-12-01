@@ -32,7 +32,7 @@ const legacyConversation = z.object({
     content: z.string().max(100_000),
     timestamp: z.string().datetime({ offset: true }).or(z.string().length(0)).optional(),
     sources: z.array(source).max(50).optional(),
-    metadata: z.record(z.unknown()).optional(),
+    metadata: z.record(z.string(), z.unknown()).optional(),
     isError: z.boolean().optional(),
   })).min(1).max(200),
 })
