@@ -33,7 +33,11 @@ async function check() {
   const fullResponse = await fetch(new URL(`/login?_rsc=${fullHash}`, origin), { headers: fullHeaders, cache: 'no-store', signal: AbortSignal.timeout(15000) });
   if (!segmentResponse.ok || !fullResponse.ok) throw new Error(`Prefetch unavailable: segment ${segmentResponse.status}, full ${fullResponse.status}`);
   const [segment, full] = await Promise.all([segmentResponse.text(), fullResponse.text()]);
-  if (!segment.includes('"tree"') || segment.length >= full.length) throw new Error('Segment prefetch answered with the full page payload');
+  // Up to Next 16.3 the route tree carried a `"tree"` key. From 16.4 it is a
+  // compact root row `0:{"b":<build id>,"t":…}`, while the full page payload
+  // starts `0:{"P":…,"c":…}` — so the row itself tells the two apart.
+  const isRouteTree = segment.includes('"tree"') || /^0:\{"b":/m.test(segment);
+  if (!isRouteTree || segment.length >= full.length) throw new Error('Segment prefetch answered with the full page payload');
   return version.release;
 }
 
